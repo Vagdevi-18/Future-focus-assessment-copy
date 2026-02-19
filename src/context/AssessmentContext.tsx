@@ -33,6 +33,8 @@ type AssessmentContextType = {
   currentView: "welcome" | "assessment" | "results" | "library";
   setCurrentView: (view: "welcome" | "assessment" | "results" | "library") => void;
   getCareerCategories: () => typeof careerCategories;
+  studentName: string;
+  setStudentName: (name: string) => void;
 };
 
 const AssessmentContext = createContext<AssessmentContextType | undefined>(undefined);
@@ -50,8 +52,14 @@ export const AssessmentProvider = ({ children }: { children: ReactNode }) => {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [currentView, setCurrentViewState] = useState<"welcome" | "assessment" | "results" | "library">("welcome");
+  const [studentName, setStudentNameState] = useState<string>("");
 
   useEffect(() => {
+    // Load student name from localStorage
+    const savedName = localStorage.getItem("studentName");
+    if (savedName) {
+      setStudentNameState(savedName);
+    }
     // Clear any existing answers and state for new users
     const isNewUser = localStorage.getItem("isNewUser");
     const savedView = localStorage.getItem("currentView");
@@ -96,6 +104,11 @@ export const AssessmentProvider = ({ children }: { children: ReactNode }) => {
   const setCurrentView = (view: "welcome" | "assessment" | "results" | "library") => {
     setCurrentViewState(view);
     localStorage.setItem("currentView", view);
+  };
+
+  const setStudentName = (name: string) => {
+    setStudentNameState(name);
+    localStorage.setItem("studentName", name);
   };
 
   const calculateResults = useCallback((): AssessmentResult => {
@@ -192,11 +205,13 @@ export const AssessmentProvider = ({ children }: { children: ReactNode }) => {
     setCurrentSectionIndex(0);
     setCurrentQuestionIndex(0);
     setAnswers({});
+    setStudentNameState("");
     setCurrentView("welcome");
     localStorage.removeItem("assessmentAnswers");
     localStorage.removeItem("currentView");
     localStorage.removeItem("isReturningUser");
     localStorage.removeItem("language"); // Clear saved language on restart
+    localStorage.removeItem("studentName");
   };
 
   const getSectionProgress = () => {
@@ -281,6 +296,8 @@ export const AssessmentProvider = ({ children }: { children: ReactNode }) => {
     currentView,
     setCurrentView,
     getCareerCategories,
+    studentName,
+    setStudentName,
   }), [
     currentSectionIndex,
     currentQuestionIndex,
@@ -304,7 +321,9 @@ export const AssessmentProvider = ({ children }: { children: ReactNode }) => {
     isAssessmentComplete,
     currentView,
     setCurrentView,
-    getCareerCategories
+    getCareerCategories,
+    studentName,
+    setStudentName,
   ]);
 
   return (

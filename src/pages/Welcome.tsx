@@ -6,12 +6,14 @@ import { ArrowRight, Sparkles, Map, Compass, Lightbulb, Star, TrendingUp, Rocket
 import { Link, useNavigate } from "react-router-dom";
 
 const Welcome = () => {
-  const { setCurrentView } = useAssessment();
+  const { setCurrentView, studentName, setStudentName } = useAssessment();
   const navigate = useNavigate();
 
   const handleStartAssessment = () => {
-    setCurrentView("assessment");
-    navigate("/assessment");
+    if (studentName.trim()) {
+      setCurrentView("assessment");
+      navigate("/assessment");
+    }
   };
 
   return (
@@ -27,7 +29,7 @@ const Welcome = () => {
             <Rocket className="h-8 w-8 text-app-purple" />
             <h1 className="text-2xl font-bold text-gray-800">Future Skills School</h1>
           </motion.div>
-          
+
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -54,7 +56,7 @@ const Welcome = () => {
               <div className="bg-gradient-to-br from-app-purple/80 to-app-purple-dark p-6 rounded-full">
                 <Compass size={90} className="text-white" />
               </div>
-              <motion.div 
+              <motion.div
                 initial={{ scale: 0, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ delay: 1, duration: 0.4 }}
@@ -85,7 +87,7 @@ const Welcome = () => {
             transition={{ delay: 0.6, duration: 0.8 }}
             className="grid md:grid-cols-4 gap-6 my-12"
           >
-            <motion.div 
+            <motion.div
               whileHover={{ y: -5, boxShadow: "0 10px 25px -5px rgba(155, 135, 245, 0.3)" }}
               transition={{ duration: 0.2 }}
               className="bg-app-purple-light p-6 rounded-2xl shadow-sm"
@@ -98,8 +100,8 @@ const Welcome = () => {
                 Questions tailored to your unique personality and work style
               </p>
             </motion.div>
-            
-            <motion.div 
+
+            <motion.div
               whileHover={{ y: -5, boxShadow: "0 10px 25px -5px rgba(146, 210, 138, 0.3)" }}
               transition={{ duration: 0.2 }}
               className="bg-app-green p-6 rounded-2xl shadow-sm"
@@ -112,8 +114,8 @@ const Welcome = () => {
                 Discover high-income paths aligned with emerging opportunities
               </p>
             </motion.div>
-            
-            <motion.div 
+
+            <motion.div
               whileHover={{ y: -5, boxShadow: "0 10px 25px -5px rgba(125, 166, 220, 0.3)" }}
               transition={{ duration: 0.2 }}
               className="bg-app-blue p-6 rounded-2xl shadow-sm"
@@ -126,8 +128,8 @@ const Welcome = () => {
                 Uncover your hidden strengths and natural abilities
               </p>
             </motion.div>
-            
-            <motion.div 
+
+            <motion.div
               whileHover={{ y: -5, boxShadow: "0 10px 25px -5px rgba(250, 204, 135, 0.3)" }}
               transition={{ duration: 0.2 }}
               className="bg-app-yellow p-6 rounded-2xl shadow-sm"
@@ -148,17 +150,60 @@ const Welcome = () => {
             transition={{ delay: 1, duration: 0.6 }}
             className="max-w-2xl mx-auto"
           >
+            <div className="bg-white p-8 rounded-2xl shadow-md mb-8 text-left border border-app-purple/20">
+              <h2 className="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                <Sparkles className="text-app-purple h-6 w-6" />
+                Let's get started!
+              </h2>
+
+              <div className="space-y-6">
+                <div>
+                  <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-2">
+                    Enter your full name
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    value={studentName}
+                    onChange={(e) => setStudentName(e.target.value)}
+                    placeholder="e.g. John Doe"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-app-purple focus:ring-2 focus:ring-app-purple/20 transition-all outline-none text-lg"
+                  />
+                </div>
+
+                <div className="space-y-4 pt-4 border-t border-gray-100">
+                  <h3 className="font-bold text-gray-800 flex items-center gap-2">
+                    <Map className="text-app-purple h-5 w-5" />
+                    Assessment Structure
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="bg-app-purple/5 p-4 rounded-xl border border-app-purple/10">
+                      <div className="font-bold text-app-purple">Section 1</div>
+                      <div className="text-sm font-semibold text-gray-800">Mind Map</div>
+                      <div className="text-xs text-gray-500">13 Questions</div>
+                    </div>
+                    <div className="bg-app-purple/5 p-4 rounded-xl border border-app-purple/10">
+                      <div className="font-bold text-app-purple">Section 2</div>
+                      <div className="text-sm font-semibold text-gray-800">Interest Finder</div>
+                      <div className="text-xs text-gray-500">16 Questions</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <div className="bg-gradient-to-r from-app-yellow/40 to-app-orange/40 p-5 rounded-xl shadow-sm mb-10">
               <p className="text-gray-700">
-                <span className="font-bold">Quick Tip:</span> Answer honestly about what you like and how you are, not what you think others want to hear. The assessment takes just 5-7 minutes to complete!
+                <span className="font-bold">Quick Tip:</span> Answer honestly about what you like and how you are, not what you think others want to hear.
               </p>
             </div>
 
-            <Button 
-              onClick={handleStartAssessment} 
-              className="bg-gradient-to-r from-app-purple to-app-purple-dark hover:from-app-purple-dark hover:to-app-purple text-white px-8 py-7 text-xl rounded-full shadow-lg hover:shadow-xl transition-all group"
+            <Button
+              onClick={handleStartAssessment}
+              disabled={!studentName.trim()}
+              className={`${!studentName.trim() ? 'opacity-50 cursor-not-allowed bg-gray-400' : 'bg-gradient-to-r from-app-purple to-app-purple-dark hover:from-app-purple-dark hover:to-app-purple'} text-white px-8 py-7 text-xl rounded-full shadow-lg hover:shadow-xl transition-all group w-full sm:w-auto`}
             >
-              Discover Your Ideal Career Path
+              Start Your Assessment
               <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
             </Button>
 

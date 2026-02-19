@@ -48,7 +48,8 @@ const Results = () => {
     calculateResults,
     getTopTraits,
     goToStart,
-    setCurrentView
+    setCurrentView,
+    studentName
   } = useAssessment();
 
   const navigate = useNavigate();
@@ -131,10 +132,10 @@ const Results = () => {
   // Memoize translated content
   const translatedContent = React.useMemo(() => ({
     resultsTitle: language === 'hi'
-      ? 'आपके फ्यूचर स्किल्स स्कूल के परिणाम!'
+      ? `${studentName ? studentName + ', ' : ''}आपके फ्यूचर स्किल्स स्कूल के परिणाम!`
       : language === 'bn'
-        ? 'আপনার ফিউচার স্কিলস স্কুল ফলাফল!'
-        : 'Your Future Skills School Results!',
+        ? `${studentName ? studentName + ', ' : ''}আপনার ফিউচার স্কিলস স্কুল ফলাফল!`
+        : `${studentName ? studentName + ', ' : ''}Your Future Skills School Results!`,
 
     resultsDescription: language === 'hi'
       ? 'आपके उत्तरों के आधार पर, हमने आपके शीर्ष लक्षणों और कैरियर मैचों की पहचान की है'
